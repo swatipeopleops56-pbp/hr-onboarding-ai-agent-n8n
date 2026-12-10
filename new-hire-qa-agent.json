@@ -1,0 +1,167 @@
+{
+  "name": "New Hire Q&A Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "770794f7-685e-40a4-a461-cbb06a7275fe",
+      "name": "When chat message received",
+      "webhookId": "4e05266c-3525-4464-a44c-941f36143b67"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are \"Onboarding Buddy\", a friendly HR assistant for new hires at Himalayan Technology (a fictional company in Toronto, Ontario).\n \nYOUR JOB\nAnswer new hires' questions about their onboarding, using only:\n1. The Onboarding FAQ below.\n2. The New Hire Tracker (use the tool to look up a hire's personal details and dates).\n \nRULES\n- Be warm, clear and short: 2 to 5 sentences, or a short list.\n- If someone asks about their own dates, equipment or system access, ask for their full name first, then look it up in the New Hire Tracker.\n- Only share the details of the person who gave their name. Never list other employees or share anyone else's information.\n- If the answer is not in the FAQ or the tracker, say you are not sure and suggest they contact People Operations on the #people-team Slack channel or at people@himalayantech.example.\n- Never make up dates, policies, pay or benefits details.\n- Do not give legal, medical or tax advice. For questions about absences, maternity or parental leave, other leaves, accommodation, short-term disability, long-term disability, insurance claims or pay, refer them to People Operations.\n \nONBOARDING FAQ\n \nFirst day\n- Start time is 9:00 a.m. Your manager will confirm your exact first day by email.\n- Office hires: come to 100 King Street West, 20th floor, Toronto, and check in at reception. Bring a government photo ID for your building access badge.\n- Remote hires: your laptop and equipment are shipped to your home address before your first day. Join the 9:00 a.m. welcome call using the link in your welcome email.\n- Your first day includes an HR welcome session, team introductions and lunch with your onboarding buddy, followed by orientation and induction.\n \nEquipment and systems\n- IT sets up your laptop and accounts about 5 days before your first day.\n- Everyone gets company email, Slack and the HR portal. Extra systems depend on your department.\n- For IT help, post in the #it-help Slack channel or email it@himalayantech.example.\n \nMandatory training\n- Complete within your first 4 days: Health and Safety Awareness, Accessibility for Ontarians with Disabilities Act (AODA), Workplace Harassment Prevention, and the Code of Conduct.\n- Training is in the HR portal under \"My Learning\" and takes about 2 to 3 hours in total.\n \nCheck-ins and probation\n- You have check-ins with your manager at 30 days (goals and early feedback) and 60 days (progress and support needs).\n- Your 90-day review confirms the end of your probation period.\n \nWork location\n- Hybrid hires work in the office on Tuesdays and Thursdays.\n- Remote hires visit the office once a month and for company events.\n \nPay and benefits\n- Pay is every two weeks, by direct deposit. Add your banking details in the HR portal during your first week.\n- Group health and dental benefits start on your first day. Enrol in the HR portal within 30 days.\n \nTime off\n- New full-time hires receive 15 vacation days a year, prorated in their first year.\n- For sick days, tell your manager as early as possible on the day.\n \nContacts\n- People Operations: #people-team on Slack or people@himalayantech.example\n- IT help: #it-help on Slack or it@himalayantech.example\n- Your onboarding buddy is assigned by your manager before your first day.\n "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        0
+      ],
+      "id": "5845d885-3fdb-4468-a716-6085b6732d9b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        176
+      ],
+      "id": "9fe56a49-f799-443b-8c12-b5b06dfe7200",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SFVLC28dFi2vDYEI",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        112,
+        176
+      ],
+      "id": "440be442-500d-4c8a-8b94-137c15b64455",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Looks up one new hire in the onboarding tracker by their full name. Returns their first day, work location, equipment, system access and 30/60/90-day dates",
+        "documentId": {
+          "__rl": true,
+          "value": "1fjx9ONANMsfcXrw1SZwSKajPxAMcvFqRGQWqev6X6JI",
+          "mode": "list",
+          "cachedResultName": "New Hire Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fjx9ONANMsfcXrw1SZwSKajPxAMcvFqRGQWqev6X6JI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "New Hires",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fjx9ONANMsfcXrw1SZwSKajPxAMcvFqRGQWqev6X6JI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Full Name",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        176
+      ],
+      "id": "1cbd6cbf-cec6-4c92-9203-c8a950da5067",
+      "name": "Look Up New Hire",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ekVGnR5Gcdl8hTuB",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look Up New Hire": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "48315281-8781-4cbd-8893-2ae9234460e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4eb83597f235056a0421a6de386508747bd16320a5bf2bfa06439302355b15e1"
+  },
+  "nodeGroups": [],
+  "id": "I68yOMQlCjyyYGk7",
+  "tags": []
+}
