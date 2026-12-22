@@ -4,6 +4,15 @@ An AI onboarding assistant I built in **n8n**. New hires chat with "Onboarding B
 
 ![Agent workflow](agent-workflow.png)
 
+
+## Watch the demo
+
+▶️ [Watch the New Hire Q&A Agent demo](https://www.loom.com/share/e8f018894c5f4f278722317bf55b2582)
+
+See the agent find a new hire's check-in date and send a sensitive pay question to People Operations.
+
+▶️ Related project: [Watch the New Hire Onboarding Automation demo](https://www.loom.com/share/18c7c58c6e8a45b7b0e3117945b2e6a2)
+
 ---
 
 ## The problem
